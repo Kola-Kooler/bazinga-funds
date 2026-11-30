@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bazinga Funds 🐷</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Poppins,sans-serif}
+body{background:linear-gradient(135deg,#081420,#0f172a,#1d4ed8);background-size:400% 400%;animation:bg 15s infinite alternate;color:white;display:flex;justify-content:center;align-items:center;min-height:100vh;padding:30px}
+@keyframes bg{0%{background-position:left}100%{background-position:right}}
+.container{width:460px;background:rgba(255,255,255,.08);backdrop-filter:blur(22px);border-radius:25px;padding:28px;box-shadow:0 25px 50px rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.15)}
+h1{text-align:center;font-size:32px;margin-bottom:5px}
+.subtitle{text-align:center;opacity:.7;margin-bottom:25px}
+.card{background:linear-gradient(135deg,#1d4ed8,#3b82f6,#60a5fa);height:220px;border-radius:22px;padding:25px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 20px 40px rgba(0,0,0,.3);margin-bottom:25px;transition:.3s}
+.card:hover{transform:rotateX(5deg) rotateY(-5deg)}
+.top{display:flex;justify-content:space-between;align-items:center}
+.pig{font-size:48px}
+.chip{width:55px;height:42px;background:gold;border-radius:8px}
+.number{font-size:23px;letter-spacing:3px}
+.bottom{display:flex;justify-content:space-between;font-size:14px}
+.balanceBox{background:rgba(255,255,255,.08);padding:18px;border-radius:18px;margin-bottom:18px;text-align:center}
+.balanceTitle{opacity:.7}
+.balance{font-size:42px;font-weight:bold;margin-top:5px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin-bottom:20px}
+.smallBox{background:rgba(255,255,255,.08);padding:15px;border-radius:18px;text-align:center}
+.smallBox h3{font-size:14px;opacity:.7;margin-bottom:8px}
+.smallBox p{font-size:24px;font-weight:bold}
+.buttons{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+.buttons2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:20px}
+button{padding:15px;border:none;border-radius:14px;font-size:15px;font-weight:600;cursor:pointer;transition:.2s}
+button:hover{transform:translateY(-3px)}
+.deposit{background:#22c55e;color:white}
+.withdraw{background:#ef4444;color:white}
+.savings{background:#0ea5e9;color:white}
+.loan{background:#f59e0b;color:white}
+.secondary{background:rgba(255,255,255,.18);color:white}
+.history{background:rgba(255,255,255,.08);padding:15px;border-radius:18px}
+.history h2{font-size:18px;margin-bottom:10px}
+#transactions{max-height:220px;overflow-y:auto}
+.transaction{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.08)}
+
+.section{background:rgba(255,255,255,.08);padding:15px;border-radius:18px;margin-bottom:18px}
+.section h2{font-size:18px;margin-bottom:10px}
+.shopGrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.shopItem{background:rgba(255,255,255,.08);border-radius:14px;padding:12px;text-align:center}
+.shopItem .emoji{font-size:28px}
+.shopItem button{padding:9px;width:100%;margin-top:8px;font-size:13px;background:#a855f7;color:white}
+.shopItem button:disabled{opacity:.4}
+input{width:100%;padding:14px;border:none;border-radius:14px;background:rgba(255,255,255,.12);color:white;font-size:16px;font-weight:600;outline:none;margin-bottom:12px}
+input::placeholder{color:rgba(255,255,255,.6)}
+.quick{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.quick button{padding:9px 12px;font-size:13px;background:rgba(255,255,255,.15);color:white}
+#toast{min-height:26px;text-align:center;color:#fde68a;font-weight:600;font-size:14px;margin-bottom:10px}
+.pos{color:#4ade80;font-weight:700}.neg{color:#f87171;font-weight:700}
+.bar{height:12px;background:rgba(255,255,255,.15);border-radius:99px;overflow:hidden;margin-top:8px}
+.barFill{height:100%;background:#22c55e;transition:.4s}
+
+.modalOverlay{position:fixed;inset:0;background:rgba(0,0,0,.65);display:none;justify-content:center;align-items:center;z-index:99;padding:20px}
+.modalOverlay.show{display:flex}
+.modalBox{background:#1e293b;width:100%;max-width:360px;border-radius:22px;padding:24px;text-align:center;box-shadow:0 25px 50px rgba(0,0,0,.5)}
+.modalBox h3{font-size:22px;margin-bottom:6px}
+.modalBox p{opacity:.7;font-size:14px;margin-bottom:16px}
+.modalBox label{display:block;text-align:left;font-size:13px;opacity:.8;margin:12px 0 6px}
+.modalBox input{margin-bottom:0}
+.modalBtns{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
+footer{margin-top:20px;text-align:center;font-size:12px;opacity:.55}
+</style>
+</head>
+<body>
+<div class="container">
+<h1>🐷 Bazinga Funds</h1>
+<p class="subtitle">The Future of Fake Banking</p><div id="toast">🐷 Welcome back!</div>
+<div class="card">
+<div class="top"><div class="chip"></div><div class="pig">🐷</div></div>
+<div class="number">4921 •••• •••• 8275</div>
+<div class="bottom"><div>CARD HOLDER<br>KOLA-KOOLER</div><div>VALID THRU<br>12/31</div></div>
+</div>
+<div class="balanceBox"><div class="balanceTitle">Current Balance</div><div class="balance" id="balance">₱2,100</div></div>
+<div class="grid">
+<div class="smallBox"><h3>Savings</h3><p id="savings">₱0</p></div>
+<div class="smallBox"><h3>Loan</h3><p id="loan">₱0</p></div>
+</div>
+<input id="amountInput" type="number" inputmode="numeric" placeholder="Enter amount e.g. 500"><div class="quick"><button onclick="setAmount(100)">₱100</button><button onclick="setAmount(500)">₱500</button><button onclick="setAmount(1000)">₱1,000</button><button onclick="setAmount(0)">Clear</button></div><div class="buttons">
+<button class="deposit" onclick="deposit()">💰 Deposit</button>
+<button class="withdraw" onclick="withdrawMoney()">💸 Withdraw</button>
+<button class="savings" onclick="saveMoney()">🏦 Savings</button>
+<button class="loan" onclick="loanMoney()">💳 Loan</button>
+</div>
+<div class="buttons2">
+<button class="secondary" onclick="withdrawSavings()">🏦 Withdraw Savings</button>
+<button class="secondary" onclick="repayLoan()">✅ Repay Loan</button>
+<button class="secondary" onclick="bazingaTax()">🎲 Bazinga Tax</button>
+<button class="secondary" onclick="resetBank()">🔄 Reset</button>
+</div>
+
+<div class="section">
+<h2>🎯 Savings Goal</h2>
+<div id="goalText">No goal yet</div>
+<div class="bar"><div class="barFill" id="goalBar" style="width:0%"></div></div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px">
+<button onclick="setGoal()" style="background:#0ea5e9;color:white">Set Goal</button>
+<button onclick="addToGoal()" style="background:#22c55e;color:white">Add to Goal</button>
+</div>
+</div>
+
+<div class="section">
+<h2>🛍️ Bazinga Shop</h2>
+<p style="font-size:13px;opacity:.7;margin-bottom:10px">Buy stuff with your fake money. It actually takes it from your balance.</p>
+<div class="shopGrid" id="shop"></div>
+<div style="margin-top:14px;background:rgba(255,255,255,.08);border-radius:14px;padding:12px">
+<div style="font-weight:600;margin-bottom:8px">Or buy something else! Type here:</div>
+<input id="customItemName" type="text" placeholder="What do you want? e.g. Bubble Tea" style="margin-bottom:8px">
+<input id="customItemPrice" type="number" inputmode="numeric" placeholder="Price e.g. 150" style="margin-bottom:8px">
+<button onclick="buyCustom()" style="background:#ec4899;color:white;width:100%;padding:12px">🛍️ Buy Custom Item</button>
+</div>
+<div style="margin-top:12px;font-size:13px;opacity:.8">Your stuff: <span id="inventory">Nothing yet</span></div>
+</div>
+
+<div class="section">
+<h2>🎰 Bazinga Lottery</h2>
+<p style="font-size:13px;opacity:.7">Pay ₱50 for a ticket. 1 in 3 chance to win ₱200.</p>
+<button onclick="playLottery()" style="background:#f59e0b;color:white;width:100%;margin-top:10px">Buy Ticket - ₱50</button>
+</div>
+
+<div class="section">
+<h2>🏦 Bank Actions</h2>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+<button onclick="collectInterest()" style="background:#22c55e;color:white">Collect Interest (5% on Savings)</button>
+<button onclick="sendMoney()" style="background:#ec4899;color:white">Send to Friend</button>
+</div>
+</div>
+<div class="history"><h2>Recent Transactions</h2><div id="transactions"></div></div>
+<footer>🐷 Bazinga Funds is a fictional banking simulator.</footer>
+</div>
+<div class="modalOverlay" id="goalModal">
+<div class="modalBox">
+<h3>🎯 New Goal</h3>
+<p>What are you saving for?</p>
+<label>What is your goal?</label>
+<input id="goalNameInput" type="text" placeholder="e.g. New Phone, PS5, Bike">
+<label>How much is it?</label>
+<input id="goalAmountInput" type="number" inputmode="numeric" placeholder="e.g. 5000">
+<div class="modalBtns">
+<button onclick="closeGoalModal()" style="background:rgba(255,255,255,.15);color:white">Cancel</button>
+<button onclick="confirmGoal()" style="background:#22c55e;color:white">Save Goal ✅</button>
+</div>
+</div>
+</div>
+<script>
+let balance = Number(localStorage.getItem("balance")) || 2100;
+let savings = Number(localStorage.getItem("savings")) || 0;
+let loan = Number(localStorage.getItem("loan")) || 0;
+let history = JSON.parse(localStorage.getItem("history")) || [];
+let inventory = JSON.parse(localStorage.getItem("inventory")) || [];
+let goalName = localStorage.getItem("goalName") || "";
+let goalAmount = Number(localStorage.getItem("goalAmount")) || 0;
+let goalSaved = Number(localStorage.getItem("goalSaved")) || 0;
+const SHOP=[
+ {name:"Food Meal",emoji:"🍔",price:250},
+ {name:"Milk Tea",emoji:"🧋",price:120},
+ {name:"Gaming Skin",emoji:"🎮",price:500},
+ {name:"Bazinga Crown",emoji:"👑",price:10000},
+ {name:"Pet Pig",emoji:"🐷",price:1000},
+ {name:"Mystery Box",emoji:"📦",price:300},
+];
+function save(){localStorage.setItem("balance",balance);localStorage.setItem("savings",savings);localStorage.setItem("loan",loan);localStorage.setItem("history",JSON.stringify(history));localStorage.setItem("inventory",JSON.stringify(inventory));localStorage.setItem("goalName",goalName);localStorage.setItem("goalAmount",goalAmount);localStorage.setItem("goalSaved",goalSaved);}
+function toast(m){document.getElementById("toast").textContent=m;}
+function setAmount(v){document.getElementById("amountInput").value=v||"";if(v)toast("Amount set to ₱"+Number(v).toLocaleString());}
+function getAmount(){let a=parseInt(document.getElementById("amountInput").value);if(!a||a<=0){toast("⚠️ Type an amount first!");return null;}return a;}
+function clearAmount(){document.getElementById("amountInput").value="";}
+function addHistory(type,amount,cls){history.push({type,amount,time:new Date().toLocaleString(),cls});if(history.length>30)history.shift();save();}
+function renderShop(){
+ let el=document.getElementById("shop");el.innerHTML="";
+ SHOP.forEach((item,i)=>{el.innerHTML+=`<div class="shopItem"><div class="emoji">${item.emoji}</div><b>${item.name}</b><br><small>₱${item.price.toLocaleString()}</small><br><button onclick="buyItem(${i})">Buy</button></div>`;});
+ document.getElementById("inventory").textContent=inventory.length?inventory.join(", "):"Nothing yet";
+}
+function renderGoal(){
+ if(!goalAmount){document.getElementById("goalText").textContent="No goal yet - set one!";document.getElementById("goalBar").style.width="0%";return;}
+ let pct=Math.min(100,Math.round(goalSaved/goalAmount*100));
+ document.getElementById("goalText").textContent=`${goalName}: ₱${goalSaved.toLocaleString()} / ₱${goalAmount.toLocaleString()} (${pct}%)`;
+ document.getElementById("goalBar").style.width=pct+"%";
+ if(goalSaved>=goalAmount)toast("🎉 GOAL REACHED! "+goalName+"! Bazinga!");
+}
+function update(){
+ document.getElementById("balance").innerHTML="₱"+balance.toLocaleString();
+ document.getElementById("savings").innerHTML="₱"+savings.toLocaleString();
+ document.getElementById("loan").innerHTML="₱"+loan.toLocaleString();
+ const area=document.getElementById("transactions");area.innerHTML="";
+ if(history.length===0){area.innerHTML=`<div style="opacity:.6;text-align:center;padding:10px;">No transactions yet 🐷</div>`;}
+ else history.slice().reverse().forEach(item=>{area.innerHTML+=`<div class="transaction"><div><b>${item.type}</b><br><small>${item.time}</small></div><div class="${item.cls||''}">${item.amount}</div></div>`;});
+ renderShop();renderGoal();save();
+}
+function deposit(){let a=getAmount();if(!a)return;balance+=a;addHistory("💰 Deposit","+₱"+a.toLocaleString(),"pos");toast("💰 +₱"+a.toLocaleString());clearAmount();update();}
+function withdrawMoney(){let a=getAmount();if(!a)return;if(a>balance){toast("❌ Not enough balance!");return;}balance-=a;addHistory("💸 Withdraw","-₱"+a.toLocaleString(),"neg");toast("💸 Withdrew ₱"+a.toLocaleString());clearAmount();update();}
+function saveMoney(){let a=getAmount();if(!a)return;if(a>balance){toast("❌ Not enough balance.");return;}balance-=a;savings+=a;addHistory("🏦 To Savings","-₱"+a.toLocaleString(),"neg");toast("🏦 Saved ₱"+a.toLocaleString());clearAmount();update();}
+function withdrawSavings(){let a=getAmount();if(!a)return;if(a>savings){toast("❌ Not enough in savings.");return;}savings-=a;balance+=a;addHistory("🏦 From Savings","+₱"+a.toLocaleString(),"pos");toast("🏦 Moved ₱"+a.toLocaleString()+" back");clearAmount();update();}
+function loanMoney(){let a=getAmount();if(!a)return;loan+=a;balance+=a;addHistory("💳 Loan","+₱"+a.toLocaleString(),"pos");toast("💳 Loan approved!");clearAmount();update();}
+function repayLoan(){if(loan<=0){toast("✅ No loan!");return;}let a=getAmount();if(!a)return;if(a>balance){toast("❌ Not enough balance.");return;}if(a>loan)a=loan;balance-=a;loan-=a;addHistory("✅ Loan Payment","-₱"+a.toLocaleString(),"neg");toast("✅ Paid ₱"+a.toLocaleString()+" of loan");clearAmount();update();}
+function bazingaTax(){let tax=Math.floor(Math.random()*100)+1;if(tax>balance)tax=balance;balance-=tax;addHistory("🎲 Bazinga Tax","-₱"+tax.toLocaleString(),"neg");toast("🎲 BAZINGA TAX! Piggy took ₱"+tax.toLocaleString());update();}
+function buyItem(i){let item=SHOP[i];if(balance<item.price){toast("❌ Not enough for "+item.name+"! Need ₱"+item.price.toLocaleString());return;}balance-=item.price;inventory.push(item.emoji+" "+item.name);addHistory("🛍️ "+item.name,"-₱"+item.price.toLocaleString(),"neg");toast("🛍️ Bought "+item.name+"!");update();}
+function setGoal(){document.getElementById("goalNameInput").value="";document.getElementById("goalAmountInput").value="";document.getElementById("goalModal").classList.add("show");document.getElementById("goalNameInput").focus();}
+function closeGoalModal(){document.getElementById("goalModal").classList.remove("show");}
+function confirmGoal(){let name=document.getElementById("goalNameInput").value.trim();let amt=parseInt(document.getElementById("goalAmountInput").value);if(!name){toast("⚠️ What is your goal? Type it first!");return;}if(!amt||amt<=0){toast("⚠️ How much is it? Type an amount!");return;}goalName=name;goalAmount=amt;goalSaved=0;closeGoalModal();toast("🎯 Goal set: "+name+" - ₱"+amt.toLocaleString());update();}
+function addToGoal(){let a=getAmount();if(!a)return;if(a>balance){toast("❌ Not enough balance.");return;}balance-=a;goalSaved+=a;addHistory("🎯 Goal: "+goalName,"-₱"+a.toLocaleString(),"neg");toast("🎯 +₱"+a.toLocaleString()+" to "+goalName);clearAmount();update();}
+function playLottery(){if(balance<50){toast("❌ Need ₱50 for a ticket!");return;}balance-=50;addHistory("🎰 Lottery Ticket","-₱50","neg");let win=Math.random()<0.33;if(win){balance+=200;addHistory("🎰 Lottery WIN","+₱200","pos");toast("🎰 YOU WON! +₱200! BAZINGA!");}else{toast("🎰 You lost... Piggy keeps your ₱50");}update();}
+function collectInterest(){if(savings<=0){toast("❌ No savings = no interest. Save first!");return;}let interest=Math.floor(savings*0.05);savings+=interest;addHistory("🏦 Interest","+₱"+interest.toLocaleString(),"pos");toast("🏦 Interest! +₱"+interest.toLocaleString()+" on your savings");update();}
+function sendMoney(){let friend=prompt("Send to who? (e.g. Juan)");if(!friend)return;let a=getAmount();if(!a)return;if(a>balance){toast("❌ Not enough balance.");return;}balance-=a;addHistory("💌 Sent to "+friend,"-₱"+a.toLocaleString(),"neg");toast("💌 Sent ₱"+a.toLocaleString()+" to "+friend);clearAmount();update();}
+function buyCustom(){
+ let name=document.getElementById("customItemName").value.trim();
+ let price=parseInt(document.getElementById("customItemPrice").value);
+ if(!name){toast("⚠️ Type what you want to buy first!");return;}
+ if(!price||price<=0){toast("⚠️ Type a price first!");return;}
+ if(price>balance){toast("❌ Not enough for "+name+"! Need ₱"+price.toLocaleString());return;}
+ balance-=price;inventory.push("🛍️ "+name);addHistory("🛍️ "+name,"-₱"+price.toLocaleString(),"neg");toast("🛍️ Bought "+name+" for ₱"+price.toLocaleString()+"!");
+ document.getElementById("customItemName").value="";document.getElementById("customItemPrice").value="";update();
+}
+document.getElementById("goalModal").addEventListener("click",e=>{if(e.target.id==="goalModal")closeGoalModal();});
+function resetBank(){if(confirm("Reset Bazinga Funds?")){balance=2100;loan=0;savings=0;history=[];inventory=[];goalName="";goalAmount=0;goalSaved=0;save();update();toast("🔄 Fresh start!");}}
+document.getElementById("amountInput").addEventListener("keydown",e=>{if(e.key==="Enter")deposit();});
+update();
+</script>
+</body>
+</html>
